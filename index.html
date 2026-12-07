@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DriveSafe</title>
+<meta name="theme-color" content="#050b1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DriveSafe">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<meta name="description" content="DriveSafe scores your driving live using your phone sensors.">
+<meta property="og:title" content="DriveSafe">
+<meta property="og:description" content="Live safe driving score for every trip.">
+<meta property="og:image" content="brand/og-image.png">
+<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<header><img id="logo" src="icons/logo-mark.svg" alt="DriveSafe logo"><div><h1>Drive<span>Safe</span></h1><p>Live safe driving score</p></div><span id="pill" class="pill">Ready</span></header>
+<section class="card">
+<div class="gauge" id="gauge"><svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="84"/><circle id="arc" class="arc" cx="100" cy="100" r="84"/></svg><div class="mid"><b id="sc">--</b><i id="lab">Ready to drive</i></div></div>
+<div class="tiles"><div><small>Speed</small><b id="spd">0</b><em>km/h</em></div><div><small>Last 5 min</small><b id="l5">--</b></div><div><small>Trip average</small><b id="ta">--</b></div></div>
+<button id="btn" class="go">Start Trip</button>
+<button id="demo" class="link">Try a simulated drive</button>
+<p class="note">Mount your phone securely. The first 30 seconds are used to calibrate; scoring starts after that.</p>
+</section>
+<section class="card"><h2>Last 5 minutes</h2><canvas id="ch"></canvas>
+<div class="ev"><div><small>Hard brakes</small><b id="e_brake">0</b></div><div><small>Hard starts</small><b id="e_accel">0</b></div><div><small>Sharp turns</small><b id="e_turn">0</b></div><div><small>Jolts</small><b id="e_jolt">0</b></div></div></section>
+<section class="card"><h2>Route</h2><canvas id="map"></canvas></section>
+<section><h2>Trip history</h2><div id="hist"></div><button id="clr" class="link">Clear history</button></section>
+</div><div id="toast"></div>
+<script src="app.js"></script></body></html>
